@@ -14,6 +14,7 @@ jobs:
         run: |
           mkdir -p out/media out/files out/assets
           cp index.html out/
+          cp robots.txt sitemap.xml out/
           touch out/.nojekyll
           for f in client-song-1 client-song-2; do
             cat b64/$f.mp3.b64.part* | base64 -d > out/media/$f.mp3
