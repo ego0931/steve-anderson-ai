@@ -16,6 +16,8 @@ jobs:
           cp index.html out/
           cp robots.txt sitemap.xml out/
           touch out/.nojekyll
+          # Always publish the custom domain.
+          cp CNAME out/CNAME
           for f in client-song-1 client-song-2; do
             cat b64/$f.mp3.b64.part* | base64 -d > out/media/$f.mp3
           done
@@ -38,3 +40,4 @@ jobs:
           publish_dir: ./out
           publish_branch: gh-pages
           force_orphan: true
+          cname: steveandersonmusic.xyz

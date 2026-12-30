@@ -1,2 +1,3 @@
-# steve-anderson-ai
-Steve Anderson AI — Custom Songs &amp; Videos (samples site)
+# Steve Anderson Music
+
+Official website for Steve Anderson Music. Music by Steve Anderson. https://steveandersonmusic.xyz/
