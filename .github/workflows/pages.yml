@@ -16,6 +16,15 @@ jobs:
           cp index.html out/
           cp robots.txt sitemap.xml out/
           touch out/.nojekyll
+          # Preserve the custom domain already configured for the published site.
+          if [ -f CNAME ]; then
+            cp CNAME out/CNAME
+          else
+            git fetch --depth=1 origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
+            if git cat-file -e refs/remotes/origin/gh-pages:CNAME 2>/dev/null; then
+              git show refs/remotes/origin/gh-pages:CNAME > out/CNAME
+            fi
+          fi
           for f in client-song-1 client-song-2; do
             cat b64/$f.mp3.b64.part* | base64 -d > out/media/$f.mp3
           done
