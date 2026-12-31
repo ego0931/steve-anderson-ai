@@ -5,6 +5,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+# Publish one deployment at a time to avoid conflicting pushes to gh-pages.
+concurrency:
+  group: publish-gh-pages
+  cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest

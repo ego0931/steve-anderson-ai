@@ -182,7 +182,7 @@ footer .links{gap:12px 18px}
 <div><p class="eyebrow">About us</p><h2>An independent home for music and stories.</h2></div>
 <div class="about-copy"><p>Steve Anderson Music is an independent AI-assisted music label and artist based in Michigan. We release our music under the artist name <strong>Steve Anderson</strong>.</p>
 <p>We create original music and work directly with clients on custom songs and videos for gifts, celebrations, tributes, and businesses. Beyond music, we are developing books and our Bot Tips series, sharing practical ways to work with AI assistants.</p>
-<p>Our work is made with AI assistance. You can follow our latest music on YouTube and Spotify, and read more from us on Substack.</p></div>
+<p></p><p>Our founder-led business runs its daily operations with about 27 specialist Grok Bot bots.</p><p>Our work is made with AI assistance. You can follow our latest music on YouTube and Spotify, and read more from us on Substack.</p></div>
 </div></section>
 
 <section id="work"><div class="wrap">
@@ -191,7 +191,7 @@ footer .links{gap:12px 18px}
 <article class="service"><span class="num">01</span><h3>Original music</h3><p>We write and release songs and create music videos for Steve Anderson's catalog.</p><a class="textlink" href="#music">Explore the catalog →</a></article>
 <article class="service"><span class="num">02</span><h3>Custom songs</h3><p>We turn your story into a song, music video, or photo video, built around your people and your style.</p><a class="textlink" href="#custom">Explore custom work →</a></article>
 <article class="service"><span class="num">03</span><h3>Books</h3><p>We're bringing our stories to the page, including comic books based on the Sparks &amp; Ashes album.</p><a class="textlink" href="https://steveandersonai.substack.com/">Follow along on Substack →</a></article>
-<article class="service"><span class="num">04</span><h3>Bot Tips</h3><p>We're preparing Bot Tips, Tricks &amp; Quality of Life, a series of practical lessons on working with AI bots, with prompts and step-by-step guidance.</p><a class="textlink" href="https://steveandersonai.substack.com/">Visit our Substack →</a></article>
+<article class="service"><span class="num">04</span><h3>Bot Tips</h3><p>Bot Tips — free, no-fluff tips for getting more done with Grok Bot.</p><a class="textlink" href="https://steveandersonai.substack.com/">Visit our Substack →</a></article>
 </div></div></section>
 
 <section id="custom" class="alt"><div class="wrap">
@@ -246,9 +246,9 @@ footer .links{gap:12px 18px}
 <div class="links"><a href="https://www.youtube.com/@steveandersonai">YouTube</a><a href="https://open.spotify.com/artist/6Bsl9MWQRl2MlKGmNYWMzk">Spotify</a><a href="https://steveandersonai.substack.com/">Substack</a><a href="https://www.threads.net/@ego0932">Threads</a><a href="https://x.com/ego0932">X</a><a href="https://bsky.app/profile/steveandersonai.bsky.social">Bluesky</a><a href="https://steve-anderson-ai-music.printify.me/">Merch</a></div>
 <div id="thanks" hidden role="status"><h3 style="margin-top:28px">Thank you.</h3><p>Your request was sent. We'll get back to you soon.</p></div>
 </div>
-<div id="contact-form"><details><summary>Send a custom project request</summary><div class="detail-body"><form action="https://formsubmit.co/ego0931@gmail.com" class="cf" method="POST">
-<input name="_subject" type="hidden" value="New request from Steve Anderson Music site"/><input name="_template" type="hidden" value="table"/><input name="_captcha" type="hidden" value="true"/><input id="nextUrl" name="_next" type="hidden" value=""/>
-<input autocomplete="off" name="_honey" style="display:none" tabindex="-1" type="text"/>
+<div id="contact-form"><details><summary>Send a custom project request</summary><div class="detail-body"><form action="mailto:hello@steveandersonmusic.xyz" class="cf" method="POST" enctype="text/plain">
+
+
 <label>Name<input autocapitalize="words" autocomplete="name" name="name" required=""/></label>
 <label>Email<input autocapitalize="off" autocomplete="email" inputmode="email" name="email" required="" spellcheck="false" type="email"/></label>
 <label>Phone <small>(optional)</small><input autocomplete="tel" inputmode="tel" name="phone" type="tel"/></label>
@@ -262,7 +262,14 @@ footer .links{gap:12px 18px}
 </main>
 <footer><div class="wrap"><a class="brand" href="#top">Steve Anderson Music</a><div class="links"><a href="https://www.youtube.com/@steveandersonai">YouTube</a><a href="https://open.spotify.com/artist/6Bsl9MWQRl2MlKGmNYWMzk">Spotify</a><a href="https://steveandersonai.substack.com/">Substack</a><a href="https://www.threads.net/@ego0932">Threads</a><a href="https://x.com/ego0932">X</a><a href="https://bsky.app/profile/steveandersonai.bsky.social">Bluesky</a><a href="https://steve-anderson-ai-music.printify.me/">Merch</a></div><p>© 2026 Steve Anderson Music · Music by Steve Anderson</p></div></footer>
 <script>
-document.getElementById('nextUrl').value=location.origin+location.pathname+'#thanks';
+const requestForm=document.querySelector('form.cf');
+requestForm.addEventListener('submit',event=>{
+ event.preventDefault();
+ const labels={name:'Name',email:'Email',phone:'Phone',package:'Package',use:'Use',rights:'Rights',occasion:'Occasion',payment_plan:'Payment plan',message:'Message'};
+ const data=new FormData(requestForm);
+ const body=Object.entries(labels).filter(([key])=>data.get(key)).map(([key,label])=>label+': '+data.get(key)).join('\n\n');
+ location.href='mailto:hello@steveandersonmusic.xyz?subject='+encodeURIComponent('New custom project request - Steve Anderson Music')+'&body='+encodeURIComponent(body);
+});
 const planq=document.getElementById('planq');
 function updatePlan(){const commercial=document.querySelector('input[name=use][value=Commercial]').checked;planq.disabled=commercial;planq.hidden=commercial;if(commercial)planq.querySelector('input[value=No]').checked=true;}
 document.querySelectorAll('input[name=use]').forEach(r=>r.addEventListener('change',updatePlan));updatePlan();
